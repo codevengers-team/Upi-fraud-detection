@@ -1,0 +1,72 @@
+{
+  "selected_model": "Logistic Regression",
+  "target": "fraud",
+  "threshold": 0.425,
+  "feature_columns": [
+    "Transaction_Type",
+    "Payment_Gateway",
+    "Transaction_City",
+    "Transaction_State",
+    "Device_OS",
+    "Transaction_Frequency",
+    "Merchant_Category",
+    "Transaction_Channel",
+    "Transaction_Amount_Deviation",
+    "Days_Since_Last_Transaction",
+    "amount",
+    "Transaction_Year",
+    "Transaction_Month",
+    "Transaction_Day",
+    "Transaction_DayOfWeek",
+    "Is_Weekend",
+    "Transaction_Hour",
+    "Transaction_Minute"
+  ],
+  "dropped_columns": [
+    "Customer_ID",
+    "Device_ID",
+    "IP_Address",
+    "Merchant_ID",
+    "Transaction_ID",
+    "Transaction_Status"
+  ],
+  "validation_model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9526,
+      "precision_fraud": 0.8104149715215623,
+      "recall_fraud": 0.996,
+      "f1_fraud": 0.8936742934051144,
+      "pr_auc": 0.8996147129565459,
+      "roc_auc": 0.980974390625
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9363,
+      "precision_fraud": 0.8240608654303376,
+      "recall_fraud": 0.8665,
+      "f1_fraud": 0.8447477455520351,
+      "pr_auc": 0.7481101999507387,
+      "roc_auc": 0.9112410000000001
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9527,
+      "precision_fraud": 0.8087343307723412,
+      "recall_fraud": 1.0,
+      "f1_fraud": 0.8942544153811759,
+      "pr_auc": 0.8949647883175018,
+      "roc_auc": 0.9800643593749999
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.95275,
+      "precision_fraud": 0.8088978766430738,
+      "recall_fraud": 1.0,
+      "f1_fraud": 0.8943543879262158,
+      "pr_auc": 0.8988164362001582,
+      "roc_auc": 0.9801664765625
+    }
+  ],
+  "test_metrics_file": "C:\\Users\\user\\Desktop\\UPI FRAUD 2\\upi_fraud_antigravity_handoff\\outputs\\metrics\\final_test_metrics.json"
+}

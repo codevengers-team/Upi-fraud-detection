@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/></marker>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#667eea"/><stop offset="100%" stop-color="#764ba2"/></linearGradient>
+  </defs>
+  <rect width="900" height="520" rx="12" fill="#f7fafc"/>
+  <rect x="0" y="0" width="900" height="50" rx="12" fill="url(#hdr)"/>
+  <text x="450" y="33" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">UPI Fraud Detection — System Architecture</text>
+
+  <!-- Data Layer -->
+  <rect x="30" y="75" width="180" height="70" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.5"/>
+  <text x="120" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#2b6cb0">Data Source</text>
+  <text x="120" y="123" text-anchor="middle" font-size="11" fill="#4a5568">fraud_detection_data</text>
+  <text x="120" y="137" text-anchor="middle" font-size="10" fill="#718096">100K rows · 20 cols</text>
+
+  <!-- Preprocessing -->
+  <rect x="260" y="75" width="180" height="70" rx="8" fill="#fefcbf" stroke="#d69e2e" stroke-width="1.5"/>
+  <text x="350" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#975a16">Feature Engineering</text>
+  <text x="350" y="115" text-anchor="middle" font-size="10" fill="#4a5568">Date/Time → calendar feats</text>
+  <text x="350" y="129" text-anchor="middle" font-size="10" fill="#4a5568">Drop IDs, IP, Status</text>
+  <text x="350" y="143" text-anchor="middle" font-size="10" fill="#718096">18 final features</text>
+
+  <!-- Pipeline -->
+  <rect x="490" y="75" width="180" height="70" rx="8" fill="#f0fff4" stroke="#38a169" stroke-width="1.5"/>
+  <text x="580" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#276749">Sklearn Pipeline</text>
+  <text x="580" y="115" text-anchor="middle" font-size="10" fill="#4a5568">Impute → Scale (num)</text>
+  <text x="580" y="129" text-anchor="middle" font-size="10" fill="#4a5568">Impute → OHE (cat)</text>
+  <text x="580" y="143" text-anchor="middle" font-size="10" fill="#718096">ColumnTransformer</text>
+
+  <!-- Models -->
+  <rect x="710" y="75" width="160" height="70" rx="8" fill="#fed7e2" stroke="#e53e3e" stroke-width="1.5"/>
+  <text x="790" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#c53030">Model Training</text>
+  <text x="790" y="115" text-anchor="middle" font-size="10" fill="#4a5568">LR · DT · RF · XGB</text>
+  <text x="790" y="129" text-anchor="middle" font-size="10" fill="#4a5568">class_weight=balanced</text>
+  <text x="790" y="143" text-anchor="middle" font-size="10" fill="#718096">Stratified split</text>
+
+  <!-- Arrows row 1 -->
+  <line x1="210" y1="110" x2="258" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="110" x2="488" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="110" x2="708" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Evaluation row -->
+  <rect x="30" y="190" width="180" height="70" rx="8" fill="#e9d8fd" stroke="#805ad5" stroke-width="1.5"/>
+  <text x="120" y="213" text-anchor="middle" font-size="13" font-weight="bold" fill="#553c9a">Validation</text>
+  <text x="120" y="230" text-anchor="middle" font-size="10" fill="#4a5568">Threshold tuning (F1)</text>
+  <text x="120" y="244" text-anchor="middle" font-size="10" fill="#4a5568">Best: t = 0.425</text>
+  <text x="120" y="258" text-anchor="middle" font-size="10" fill="#718096">20% val holdout</text>
+
+  <rect x="260" y="190" width="180" height="70" rx="8" fill="#e9d8fd" stroke="#805ad5" stroke-width="1.5"/>
+  <text x="350" y="213" text-anchor="middle" font-size="13" font-weight="bold" fill="#553c9a">Test Evaluation</text>
+  <text x="350" y="230" text-anchor="middle" font-size="10" fill="#4a5568">F1: 0.887 · AUC: 0.980</text>
+  <text x="350" y="244" text-anchor="middle" font-size="10" fill="#4a5568">Recall: 99.9%</text>
+  <text x="350" y="258" text-anchor="middle" font-size="10" fill="#718096">20% test holdout</text>
+
+  <rect x="490" y="190" width="180" height="70" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.5"/>
+  <text x="580" y="213" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">SHAP Analysis</text>
+  <text x="580" y="230" text-anchor="middle" font-size="10" fill="#4a5568">Top: TxnAmtDeviation</text>
+  <text x="580" y="244" text-anchor="middle" font-size="10" fill="#4a5568">DaysSinceLastTxn</text>
+  <text x="580" y="258" text-anchor="middle" font-size="10" fill="#718096">KernelExplainer</text>
+
+  <rect x="710" y="190" width="160" height="70" rx="8" fill="#c6f6d5" stroke="#38a169" stroke-width="1.5"/>
+  <text x="790" y="213" text-anchor="middle" font-size="13" font-weight="bold" fill="#276749">Artifacts</text>
+  <text x="790" y="230" text-anchor="middle" font-size="10" fill="#4a5568">final_pipeline.joblib</text>
+  <text x="790" y="244" text-anchor="middle" font-size="10" fill="#4a5568">metadata.json</text>
+  <text x="790" y="258" text-anchor="middle" font-size="10" fill="#718096">PNG figures</text>
+
+  <!-- Arrows row 1→2 -->
+  <line x1="790" y1="145" x2="790" y2="188" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="745" y1="145" x2="165" y2="188" stroke="#4a5568" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+  <line x1="770" y1="145" x2="395" y2="188" stroke="#4a5568" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+
+  <!-- Streamlit App -->
+  <rect x="200" y="310" width="500" height="80" rx="10" fill="#ebf8ff" stroke="#3182ce" stroke-width="2"/>
+  <text x="450" y="340" text-anchor="middle" font-size="16" font-weight="bold" fill="#2b6cb0">Streamlit Dashboard (app.py)</text>
+  <text x="450" y="362" text-anchor="middle" font-size="11" fill="#4a5568">Overview · Single Prediction · Batch CSV · Evaluation · About</text>
+  <text x="450" y="378" text-anchor="middle" font-size="10" fill="#718096">Loads saved pipeline → validates input → returns fraud probability</text>
+
+  <line x1="790" y1="260" x2="550" y2="308" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="350" y1="260" x2="400" y2="308" stroke="#4a5568" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+  <line x1="580" y1="260" x2="500" y2="308" stroke="#4a5568" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+
+  <!-- Tests -->
+  <rect x="30" y="420" width="200" height="60" rx="8" fill="#f0fff4" stroke="#38a169" stroke-width="1.5"/>
+  <text x="130" y="448" text-anchor="middle" font-size="13" font-weight="bold" fill="#276749">✅ Unit Tests</text>
+  <text x="130" y="466" text-anchor="middle" font-size="10" fill="#4a5568">3/3 passed (pytest)</text>
+
+  <rect x="260" y="420" width="200" height="60" rx="8" fill="#fff5f5" stroke="#e53e3e" stroke-width="1.5"/>
+  <text x="360" y="448" text-anchor="middle" font-size="13" font-weight="bold" fill="#c53030">⚠️ Limitations</text>
+  <text x="360" y="466" text-anchor="middle" font-size="10" fill="#4a5568">Synthetic data · Not production</text>
+
+  <rect x="490" y="420" width="200" height="60" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.5"/>
+  <text x="590" y="448" text-anchor="middle" font-size="13" font-weight="bold" fill="#2b6cb0">📄 Documentation</text>
+  <text x="590" y="466" text-anchor="middle" font-size="10" fill="#4a5568">FINAL_HANDOFF.md</text>
+</svg>

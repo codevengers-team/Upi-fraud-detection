@@ -1,0 +1,49 @@
+{
+  "selected_model": "Logistic Regression",
+  "threshold_selected_on_validation": 0.425,
+  "test_accuracy": 0.9493,
+  "test_precision_fraud": 0.7982421094686376,
+  "test_recall_fraud": 0.999,
+  "test_f1_fraud": 0.8874083944037309,
+  "test_pr_auc": 0.8981505517464249,
+  "test_roc_auc": 0.9801319062499999,
+  "test_rows": 20000,
+  "test_fraud_count": 4000,
+  "feature_columns": [
+    "Transaction_Type",
+    "Payment_Gateway",
+    "Transaction_City",
+    "Transaction_State",
+    "Device_OS",
+    "Transaction_Frequency",
+    "Merchant_Category",
+    "Transaction_Channel",
+    "Transaction_Amount_Deviation",
+    "Days_Since_Last_Transaction",
+    "amount",
+    "Transaction_Year",
+    "Transaction_Month",
+    "Transaction_Day",
+    "Transaction_DayOfWeek",
+    "Is_Weekend",
+    "Transaction_Hour",
+    "Transaction_Minute"
+  ],
+  "target": "fraud",
+  "dropped_columns": [
+    "Customer_ID",
+    "Device_ID",
+    "IP_Address",
+    "Merchant_ID",
+    "Transaction_ID",
+    "Transaction_Status"
+  ],
+  "unsupported_columns": [],
+  "split": {
+    "strategy": "stratified random split",
+    "test_fraction": 0.2,
+    "validation_fraction_of_full_data": 0.2,
+    "random_state": 42
+  },
+  "note": "Verify random splitting is appropriate for the dataset. If data has temporal/customer-group structure, rerun with a suitable time/group-aware split before treating metrics as final."
+}

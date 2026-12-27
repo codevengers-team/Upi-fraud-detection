@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/></marker>
+    <linearGradient id="hdr2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38b2ac"/><stop offset="100%" stop-color="#3182ce"/></linearGradient>
+  </defs>
+  <rect width="880" height="340" rx="12" fill="#f7fafc"/>
+  <rect x="0" y="0" width="880" height="45" rx="12" fill="url(#hdr2)"/>
+  <text x="440" y="30" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">Prediction Flow — Single &amp; Batch</text>
+
+  <!-- Step 1: Input -->
+  <rect x="20" y="70" width="140" height="80" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.5"/>
+  <text x="90" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#2b6cb0">1. Input</text>
+  <text x="90" y="112" text-anchor="middle" font-size="10" fill="#4a5568">Form fields or</text>
+  <text x="90" y="126" text-anchor="middle" font-size="10" fill="#4a5568">CSV upload</text>
+  <text x="90" y="142" text-anchor="middle" font-size="9" fill="#718096">Date + Time + features</text>
+
+  <!-- Step 2: Derive -->
+  <rect x="190" y="70" width="140" height="80" rx="8" fill="#fefcbf" stroke="#d69e2e" stroke-width="1.5"/>
+  <text x="260" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#975a16">2. Derive</text>
+  <text x="260" y="112" text-anchor="middle" font-size="10" fill="#4a5568">Date → Year, Month,</text>
+  <text x="260" y="126" text-anchor="middle" font-size="10" fill="#4a5568">Day, DayOfWeek, Weekend</text>
+  <text x="260" y="142" text-anchor="middle" font-size="10" fill="#4a5568">Time → Hour, Minute</text>
+
+  <!-- Step 3: Validate -->
+  <rect x="360" y="70" width="140" height="80" rx="8" fill="#fed7e2" stroke="#e53e3e" stroke-width="1.5"/>
+  <text x="430" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#c53030">3. Validate</text>
+  <text x="430" y="112" text-anchor="middle" font-size="10" fill="#4a5568">Check 18 required</text>
+  <text x="430" y="126" text-anchor="middle" font-size="10" fill="#4a5568">feature columns</text>
+  <text x="430" y="142" text-anchor="middle" font-size="10" fill="#718096">Reject if missing</text>
+
+  <!-- Step 4: Preprocess -->
+  <rect x="530" y="70" width="140" height="80" rx="8" fill="#f0fff4" stroke="#38a169" stroke-width="1.5"/>
+  <text x="600" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#276749">4. Preprocess</text>
+  <text x="600" y="112" text-anchor="middle" font-size="10" fill="#4a5568">Median impute + scale</text>
+  <text x="600" y="126" text-anchor="middle" font-size="10" fill="#4a5568">OHE categoricals</text>
+  <text x="600" y="142" text-anchor="middle" font-size="10" fill="#718096">Saved transformer</text>
+
+  <!-- Step 5: Predict -->
+  <rect x="700" y="70" width="155" height="80" rx="8" fill="#e9d8fd" stroke="#805ad5" stroke-width="1.5"/>
+  <text x="778" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#553c9a">5. Predict</text>
+  <text x="778" y="112" text-anchor="middle" font-size="10" fill="#4a5568">Logistic Regression</text>
+  <text x="778" y="126" text-anchor="middle" font-size="10" fill="#4a5568">predict_proba[:,1]</text>
+  <text x="778" y="142" text-anchor="middle" font-size="10" fill="#718096">→ fraud probability</text>
+
+  <!-- Arrows top row -->
+  <line x1="160" y1="110" x2="188" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="330" y1="110" x2="358" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="500" y1="110" x2="528" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="670" y1="110" x2="698" y2="110" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 6: Threshold -->
+  <rect x="280" y="195" width="160" height="70" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.5"/>
+  <text x="360" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">6. Threshold</text>
+  <text x="360" y="237" text-anchor="middle" font-size="10" fill="#4a5568">prob ≥ 0.425 → Fraud</text>
+  <text x="360" y="253" text-anchor="middle" font-size="10" fill="#718096">Tuned on validation F1</text>
+
+  <!-- Step 7: Output -->
+  <rect x="490" y="195" width="160" height="70" rx="8" fill="#c6f6d5" stroke="#38a169" stroke-width="1.5"/>
+  <text x="570" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#276749">7. Output</text>
+  <text x="570" y="237" text-anchor="middle" font-size="10" fill="#4a5568">Label + probability</text>
+  <text x="570" y="253" text-anchor="middle" font-size="10" fill="#718096">CSV download (batch)</text>
+
+  <!-- Arrows bottom row -->
+  <line x1="778" y1="150" x2="778" y2="175" stroke="#4a5568" stroke-width="1.5"/>
+  <line x1="778" y1="175" x2="360" y2="175" stroke="#4a5568" stroke-width="1.5"/>
+  <line x1="360" y1="175" x2="360" y2="193" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="440" y1="230" x2="488" y2="230" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="290" width="820" height="35" rx="6" fill="#edf2f7"/>
+  <text x="50" y="312" font-size="10" fill="#4a5568">Pipeline: joblib artifact preserves fitted preprocessor + model → identical transforms at training and prediction time.</text>
+  <text x="650" y="312" font-size="10" fill="#718096">Selected: Logistic Regression</text>
+</svg>

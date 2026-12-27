@@ -1,0 +1,6 @@
+ANTIGRAVITY TASK — READ AGENTS.md FIRST
+
+Inspect the existing project and use the provided starter code responsibly. Do not assume the starter schema matches the actual dataset. Preserve and back up existing work. Determine the actual dataset, target labels, feature semantics, and notebook progress. Continue from STEP 17. Adapt code, train/evaluate models with leakage-safe validation, improve the app, generate diagrams/docs, run tests, and write FINAL_HANDOFF.md with only verified outcomes. Do not stop after generating a plan. Do not invent metrics or claim tests passed without running them. If a task is blocked, continue the rest and report the exact blocker.
+
+
+The actual dataset and two notebooks have been supplied. Use their real schema and existing outputs. The model-comparison CSV metrics are recorded in PROJECT_CONTEXT.md; treat them as historical results until independently rerun. Investigate suspicious category/label patterns and synthetic-data provenance carefully.
